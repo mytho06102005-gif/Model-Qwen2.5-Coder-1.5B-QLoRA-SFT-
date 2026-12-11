@@ -1,48 +1,14 @@
 # Model-Qwen2.5-Coder-1.5B-QLoRA-SFT-
 
-Mirror of the Hugging Face model [`Mytho0610/slm-sql-gretel-qwen2.5-coder-1.5b`](https://huggingface.co/Mytho0610/slm-sql-gretel-qwen2.5-coder-1.5b).
-
-## Model Details
-
-- **Architecture:** `Qwen2ForCausalLM` (`qwen2`)
-- **Precision:** `float16` (~1.54B parameters)
-- **Context Length:** `32768`
-- **Source Repository:** https://huggingface.co/Mytho0610/slm-sql-gretel-qwen2.5-coder-1.5b
-
-## Repository Layout
-
-- Configuration & tokenizer files (`config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `chat_template.jinja`) are stored directly in Git.
-- Because GitHub limits individual Git files to 100 MB and GitHub Free Releases to 2 GiB per asset, the `model.safetensors` weights (~3.09 GB) are split into two standard `transformers`-compatible shards and hosted under the [`v1.0.0` GitHub Release](https://github.com/mytho06102005-gif/Model-Qwen2.5-Coder-1.5B-QLoRA-SFT-/releases/tag/v1.0.0):
-  - `model.safetensors.index.json`
-  - `model-00001-of-00002.safetensors`
-  - `model-00002-of-00002.safetensors`
-
-## Usage
-
-1. Clone this repository and download the weight shards from the release:
-
-```bash
-git clone https://github.com/mytho06102005-gif/Model-Qwen2.5-Coder-1.5B-QLoRA-SFT-.git
-cd Model-Qwen2.5-Coder-1.5B-QLoRA-SFT-
-python download_weights.py
-```
-
-2. Load the model with `transformers`:
-
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-model_dir = "."
-tokenizer = AutoTokenizer.from_pretrained(model_dir)
-model = AutoModelForCausalLM.from_pretrained(model_dir, device_map="auto")
-```
-
-Alternatively, you can load directly from Hugging Face:
-
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-model_id = "Mytho0610/slm-sql-gretel-qwen2.5-coder-1.5b"
-tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto")
-```
+# Giới thiệu:
+Qwen2.5-Coder-1.5B là mô hình ngôn ngữ thuộc dòng Qwen2.5-Coder, được thiết kế để hỗ trợ các nhiệm vụ liên quan đến lập trình và xử lý mã nguồn [3]. Với khả năng hiểu và sinh mã, mô hình có tiềm năng ứng dụng trong bài toán Text-to-SQL, trong đó SQL được xem là một dạng ngôn ngữ truy vấn có cấu trúc.
+# Mục tiêu:
+Mô hình được sử dụng nhằm học trực tiếp mối quan hệ giữa câu hỏi bằng ngôn ngữ tự nhiên, thông tin về cấu trúc cơ sở dữ liệu và câu lệnh SQL tương ứng thông qua quá trình tinh chỉnh trên tập dữ liệu Text-to-SQL.
+# Kiến trúc:
+Qwen2.5-Coder-1.5B sử dụng kiến trúc Transformer theo hướng Decoder-only [3]. Mô hình tiếp nhận chuỗi văn bản đầu vào và thực hiện dự đoán token tiếp theo để tạo ra câu lệnh SQL.
+# Phương pháp thực hiện:
+Đề tài sử dụng phương pháp Supervised Fine-Tuning (SFT) kết hợp với QLoRA để tinh chỉnh mô hình [4].
+- Input: Câu hỏi tự nhiên và Database Schema.
+- Output: Câu lệnh SQL tương ứng.
+- QLoRA: Lượng tử hóa mô hình nền và bổ sung các ma trận tham số LoRA để giảm lượng bộ nhớ cần thiết trong quá trình huấn luyện [4].
+- SFT: Sử dụng các cặp dữ liệu đầu vào và đầu ra để mô hình học cách sinh SQL theo yêu cầu.
