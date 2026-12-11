@@ -1,0 +1,11 @@
+# Large model weight files (hosted on GitHub Releases)
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
