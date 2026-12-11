@@ -1,4 +1,4 @@
-# Model-Qwen2.5-Coder-1.5B-QLoRA-SFT-
+# Model-Qwen2.5-Coder-1.5B-QLoRA-SFT
 
 # Giới thiệu:
 Qwen2.5-Coder-1.5B là mô hình ngôn ngữ thuộc dòng Qwen2.5-Coder, được thiết kế để hỗ trợ các nhiệm vụ liên quan đến lập trình và xử lý mã nguồn [3]. Với khả năng hiểu và sinh mã, mô hình có tiềm năng ứng dụng trong bài toán Text-to-SQL, trong đó SQL được xem là một dạng ngôn ngữ truy vấn có cấu trúc.
